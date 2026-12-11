@@ -13206,7 +13206,7 @@ function renderDetermHome(){
         </div>
         <div class="home-card-arrow">→</div>
       </div>
-      <div class="home-card" onclick="renderChampsGalerie()" style="cursor:pointer;margin-bottom:12px;">
+      <div class="home-card" onclick="renderChampsGalerie('determ')" style="cursor:pointer;margin-bottom:12px;">
         <div class="home-card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22V8"/><path d="M12 8c-3 0-5-2-5-5 3 0 5 2 5 5"/><path d="M12 10c3 0 5-2 5-5-3 0-5 2-5 5"/></svg>
         </div>
@@ -14206,7 +14206,7 @@ function renderLearnHub(){
     else if(m.dispo && m.cle==='herpetologie') action="renderHerpetoGalerie();"
     else if(m.dispo && m.cle==='bryologie') action="renderMoussesGalerie();";
     else if(m.dispo && m.cle==='potager') action="renderPotagerGalerie('learn');";
-    else if(m.dispo && m.cle==='champs') action="showScreen('determ');renderChampsGalerie();";
+    else if(m.dispo && m.cle==='champs') action="showScreen('determ');renderChampsGalerie('determ');";
     else if(m.dispo && m.cle==='roches') action="renderRochesGalerie('learn');";
     else if(m.dispo && m.cle==='mammiferes') action="renderMammiferesGalerie('learn');";
     else if(m.dispo && m.cle==='mare') action="renderMareGalerie('learn');";
