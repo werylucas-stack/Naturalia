@@ -10,7 +10,7 @@
 ║  FICHIER     : index.html + sw.js + manifest.webmanifest        ║
 ║  TAILLE      : ~1,5 Mo (index.html) + 645 aquarelles WebP       ║
 ╠══════════════════════════════════════════════════════════════════╣
-║  DERNIÈRE VERSION : v35.4 — 2026-12-11                          ║
+║  DERNIÈRE VERSION : v35.5 — 2026-12-16                          ║
 ║  DÉPLOIEMENT : toujours incrémenter CACHE_NAME dans sw.js ET    ║
 ║  pousser sw.js — c'est le seul signal de mise à jour du         ║
 ║  navigateur. Ne jamais réécrire index.html avec PowerShell 5.1  ║
@@ -599,6 +599,7 @@ img.illus-aquarelle{border-radius:8px}
 
     <div style="margin-top:18px;text-align:center;">
       <button onclick="showScreen('parametres')" style="background:none;border:none;color:var(--sepia);font-family:var(--font-body);font-style:italic;font-size:13px;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;">⚙ Paramètres &amp; À propos</button>
+      <div style="margin-top:8px;"><button onclick="ecrireAuxCarnets('avis')" style="background:none;border:none;color:var(--sepia);font-family:var(--font-body);font-style:italic;font-size:13px;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;">💬 Une idée ? Une erreur ? Écris-nous</button></div>
     </div>
   </div>
 
@@ -2089,6 +2090,8 @@ const SVG = {
   velu:`<path d="M60 10 C30 25,20 55,60 92 C100 55,90 25,60 10Z" fill="#e8dfc8" stroke="#3e4a27" stroke-width="1.2"/><path d="M60 10L60 92" stroke="#5c6b3a" stroke-width=".8" fill="none"/><line x1="30" y1="50" x2="28" y2="44" stroke="#8b6b3d" stroke-width=".8"/><line x1="35" y1="60" x2="32" y2="54" stroke="#8b6b3d" stroke-width=".8"/><line x1="42" y1="68" x2="38" y2="63" stroke="#8b6b3d" stroke-width=".8"/><line x1="88" y1="52" x2="92" y2="46" stroke="#8b6b3d" stroke-width=".8"/><line x1="84" y1="62" x2="88" y2="56" stroke="#8b6b3d" stroke-width=".8"/>`,
   ram_verruq:`<line x1="20" y1="50" x2="100" y2="50" stroke="#8b6b3d" stroke-width="2"/><circle cx="35" cy="48" r="2.5" fill="#5c6b3a"/><circle cx="50" cy="47" r="2.5" fill="#5c6b3a"/><circle cx="65" cy="48" r="2.5" fill="#5c6b3a"/><circle cx="80" cy="47" r="2.5" fill="#5c6b3a"/>`,
   ram_lisse:`<line x1="20" y1="50" x2="100" y2="50" stroke="#8b6b3d" stroke-width="2"/><line x1="35" y1="50" x2="35" y2="22" stroke="#3e4a27" stroke-width="1.2"/><line x1="55" y1="50" x2="55" y2="18" stroke="#3e4a27" stroke-width="1.2"/><line x1="75" y1="50" x2="75" y2="22" stroke="#3e4a27" stroke-width="1.2"/>`,
+  liane_o:`<rect x="54" y="8" width="12" height="84" rx="3" fill="#d9c9a8" stroke="#8b6b3d" stroke-width="1"/><path d="M50 90 Q78 80 60 68 Q42 58 60 46 Q78 36 60 24 Q46 16 58 8" stroke="#3e4a27" stroke-width="2.2" fill="none"/><ellipse cx="76" cy="76" rx="9" ry="4.5" fill="#e8dfc8" stroke="#3e4a27" stroke-width="1" transform="rotate(-25 76 76)"/><ellipse cx="42" cy="56" rx="9" ry="4.5" fill="#e8dfc8" stroke="#3e4a27" stroke-width="1" transform="rotate(25 42 56)"/><ellipse cx="78" cy="34" rx="9" ry="4.5" fill="#e8dfc8" stroke="#3e4a27" stroke-width="1" transform="rotate(-25 78 34)"/>`,
+  liane_n:`<path d="M20 92 H100" stroke="#8b6b3d" stroke-width="1.5"/><rect x="55" y="52" width="10" height="40" fill="#d9c9a8" stroke="#8b6b3d" stroke-width="1"/><circle cx="60" cy="36" r="26" fill="#e8dfc8" stroke="#3e4a27" stroke-width="1.5"/><path d="M60 58 V36 M60 46 L48 34 M60 42 L72 30" stroke="#8b6b3d" stroke-width="1.2" fill="none"/>`,
   odeur_n:`<path d="M20 80 Q60 30 100 20" stroke="#8b6b3d" stroke-width="2" fill="none"/><text x="65" y="55" font-size="24" fill="rgba(90,74,54,.3)">∅</text>`,
   odeur_o:`<path d="M20 80 Q60 30 100 20" stroke="#8b6b3d" stroke-width="2" fill="none"/><path d="M65 40 Q70 25 75 30 Q80 35 85 20" stroke="#a0522d" stroke-width="1.2" fill="none"/><path d="M72 42 Q77 27 82 32 Q87 37 92 22" stroke="#a0522d" stroke-width="1.2" fill="none" opacity=".6"/>`,
   aig_isolee:`<line x1="20" y1="52" x2="100" y2="52" stroke="#8b6b3d" stroke-width="2"/><line x1="32" y1="52" x2="32" y2="18" stroke="#3e4a27" stroke-width="1.2"/><line x1="48" y1="52" x2="48" y2="14" stroke="#3e4a27" stroke-width="1.2"/><line x1="64" y1="52" x2="64" y2="18" stroke="#3e4a27" stroke-width="1.2"/><line x1="80" y1="52" x2="80" y2="14" stroke="#3e4a27" stroke-width="1.2"/>`,
@@ -2456,8 +2459,8 @@ const CONCEPTS = {
     explication:"Une liane a une tige souple qui s'enroule ou s'accroche aux arbres et aux haies pour monter vers la lumière. Un arbre ou un arbuste tient debout tout seul.",
     svg_modal:null,
     opts:[
-      {v:"o",label:"Oui, une liane",sub:"elle grimpe en s’enroulant ou en s’accrochant",svg:""},
-      {v:"n",label:"Non, un arbre ou un arbuste",sub:"il tient debout tout seul",svg:""}
+      {v:"o",label:"Oui, une liane",sub:"elle grimpe en s’enroulant ou en s’accrochant",svg:SVG.liane_o},
+      {v:"n",label:"Non, un arbre ou un arbuste",sub:"il tient debout tout seul",svg:SVG.liane_n}
     ]
   },
   lg:{
@@ -10060,7 +10063,9 @@ function openFicheRegne(r,cle,origine){
     +'<div class="fiche-section"><h4>📖 Description</h4><p style="line-height:1.6;">'+autoGloss(f.description||f.resume)+'</p></div>'
     +chant+identite+plus
     +(f.saviez?'<div style="background:rgba(200,146,42,.10);border-left:3px solid var(--gold);padding:12px 14px;border-radius:6px;margin:14px 0;"><div class="eyebrow" style="margin-bottom:4px;">— Le savais-tu ? —</div><div style="font-family:var(--font-title);font-style:italic;font-size:1.02em;color:var(--ink);line-height:1.45;">'+f.saviez+'</div></div>':'')
-    +'<button onclick="'+retour+'" class="btn" style="width:100%;margin-top:10px;">Retour</button></div>';
+    +'<button onclick="'+retour+'" class="btn" style="width:100%;margin-top:10px;">Retour</button>'
+    +'<div style="text-align:center;margin-top:12px;"><button data-nom="'+String(f.nom).replace(/"/g,'&quot;')+'" onclick="ecrireAuxCarnets(\'erreur\',this.getAttribute(\'data-nom\'))" style="background:none;border:none;color:var(--sepia);font-family:var(--font-body);font-style:italic;font-size:12px;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;">✏️ Une erreur sur cette fiche ? Dis-le-nous</button></div>'
+    +'</div>';
   document.getElementById(regneConteneur(r,origine)).innerHTML=html;
 }
 
@@ -12126,6 +12131,19 @@ function renderParametresScreen(){
     +'<div><strong style="font-family:var(--font-title);font-style:italic;">Polices</strong><br>Cormorant Garamond + Old Standard TT, embarqu\u00e9es avec l\u2019application.</div>'
     +'</div></div>'
 
+    // Idées et erreurs (v35.5)
+    +'<div class="fiche-section" id="section-avis">'
+    +'<h4>💬 Une idée ? Une erreur ?</h4>'
+    +'<div style="background:var(--cream-dark);border-radius:8px;padding:14px;font-size:0.88em;line-height:1.6;margin-bottom:10px;">'
+    +'L’appli grandit grâce à vous. Une idée, une espèce qui manque, une erreur dans une fiche ? '
+    +'Écris-nous : on lit tout et on corrige.'
+    +'</div>'
+    +'<button onclick="ecrireAuxCarnets(&quot;idee&quot;)" class="btn btn-p" style="width:100%;margin-bottom:8px;">💡 Proposer une amélioration</button>'
+    +'<button onclick="ecrireAuxCarnets(&quot;erreur&quot;)" class="btn" style="width:100%;margin-bottom:8px;">🐞 Signaler une erreur</button>'
+    +'<div style="text-align:center;font-size:0.82em;color:var(--sepia);line-height:1.6;">'+CONTACT_EMAIL+'<br>'
+    +'<a href="'+PAGE_FACEBOOK+'" target="_blank" rel="noopener" style="color:var(--moss-dark);">Suivre la page Facebook de l’appli</a></div>'
+    +'</div>'
+
     // Données
     +'<div class="fiche-section">'
     +'<h4>\uD83D\uDCBE Tes donn\u00e9es</h4>'
@@ -12143,8 +12161,8 @@ function renderParametresScreen(){
     +'<div class="fiche-section">'
     +'<h4>\u2139\uFE0F Version</h4>'
     +'<div style="background:var(--cream-dark);border-radius:8px;padding:14px;font-size:0.88em;line-height:1.7;font-family:monospace;">'
-    +'<strong>Les Carnets du Naturaliste v35.4</strong><br>'
-    +'Build : 2026-12-10<br>'
+    +'<strong>Les Carnets du Naturaliste v35.5</strong><br>'
+    +'Build : 2026-12-16<br>'
     /* Compte reellement les regnes et les especes plutot que d'annoncer des
        chiffres ecrits en dur, qui dataient de la v28 et n'ont jamais suivi. */
     +statsApp()
@@ -12157,6 +12175,24 @@ function renderParametresScreen(){
     +'</div>';
 
   document.getElementById('parametres-content').innerHTML=html;
+}
+
+/* v35.5 : un seul canal pour les idées et les erreurs -> l'e-mail de contact.
+   Le message part pré-rempli (version, écran, fiche) : l'utilisateur n'a qu'à écrire. */
+var CONTACT_EMAIL='contact@lescarnetsdunaturaliste.eu';
+var PAGE_FACEBOOK='https://www.facebook.com/profile.php?id=61597682720496';
+function ecrireAuxCarnets(type,sujet){
+  var titres={idee:'Une idée pour l’appli',erreur:'J’ai trouvé une erreur',avis:'Une idée ou une erreur'};
+  var objet='[Carnets] '+(titres[type]||titres.avis)+(sujet?' : '+sujet:'');
+  var corps=(type==='erreur'
+      ? 'Ce que j’ai vu :\n\n\nCe qui serait juste :\n\n\n'
+      : type==='idee' ? 'Mon idée :\n\n\n'
+      : 'C’est une idée ou une erreur ? Raconte-nous :\n\n\n')
+    +'(Tu peux joindre une capture d’écran.)\n\n'
+    +'— — —\nVersion : v35.5\nÉcran : '+(typeof currentScreen!=='undefined'?currentScreen:'?')
+    +(sujet?'\nFiche : '+sujet:'')
+    +'\nAppareil : '+(navigator.userAgent||'').slice(0,160);
+  location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(objet)+'&body='+encodeURIComponent(corps);
 }
 
 function exportAllData(){
